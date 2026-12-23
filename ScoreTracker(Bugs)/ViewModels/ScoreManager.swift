@@ -16,10 +16,7 @@ class ScoreManager:ObservableObject{
 
     var onChange: (() -> Void)?
 
-    
-    var owner: ScoreManager?
-
-    private(set) var students: [StudentModel] = []
+    @Published var students: [StudentModel] = []
 
     func addStudent(_ student: StudentModel) {
         students.append(student)
@@ -32,9 +29,9 @@ class ScoreManager:ObservableObject{
         onChange?()
     }
 
-    func topStudent() -> StudentModel {
+    func topStudent() -> StudentModel? {
        
-        return students.max(by: { $0.average < $1.average })!
+        return students.max(by: { $0.average < $1.average })
     }
 
     func loadSampleData() {
@@ -47,10 +44,5 @@ class ScoreManager:ObservableObject{
             // edge case: no scores
         ]
         sample.forEach { addStudent($0) }
-
-        // Set up the retain cycle so the Memory Graph Debugger can catch it
-        let cycle = ScoreManager()
-        cycle.owner = cycle   // self-reference for demo purposes
-        self.owner = cycle
     }
 }

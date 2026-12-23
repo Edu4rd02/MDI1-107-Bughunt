@@ -9,28 +9,73 @@ import XCTest
 @testable import ScoreTracker_Bugs_
 
 final class ScoreTracker_Bugs_Tests: XCTestCase {
+    
+    private var sut: ScoreManager!
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.
+        try super.setUpWithError()
+        sut = ScoreManager()
     }
 
     override func tearDownWithError() throws {
         // Put teardown code here. This method is called after the invocation of each test method in the class.
+        sut = nil
+        try super.tearDownWithError()
     }
 
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
+    func test_StudentWithACorrectAverage() throws {
+        let average: Double = 80
+        sut.addStudent(StudentModel(name: "Edward", scores: [80,80,80]))
+        
+        XCTAssertEqual(sut.students.first?.average, average)
     }
-
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
-        }
+    
+    func test_TopStudentWithoutStudentsIsNil() throws {
+        XCTAssertNil(sut.topStudent())
+    }
+    
+    func test_StudentWithAnAverageLessThanSixtyWillNotPass() throws {
+        
+        let student = StudentModel(name: "Richard", scores: [40,40])
+        
+        XCTAssertFalse(student.isPassing)
+        
+    }
+    
+    func test_StudentWithALetter() throws {
+        let letterGrade = "A"
+        let student = StudentModel(name: "Veronica", scores: [90,90,90])
+        
+        XCTAssertEqual(student.letterGrade, letterGrade)
+    }
+    
+    func test_StudentWithBLetter() throws {
+        let letterGrade = "B"
+        let student = StudentModel(name: "Veronica", scores: [80,80,80])
+        
+        XCTAssertEqual(student.letterGrade, letterGrade)
+    }
+    
+    func test_StudentWithCLetter() throws {
+        let letterGrade = "C"
+        let student = StudentModel(name: "Veronica", scores: [70,70,70])
+        
+        XCTAssertEqual(student.letterGrade, letterGrade)
+    }
+    
+    func test_StudentWithDLetter() throws {
+        let letterGrade = "D"
+        let student = StudentModel(name: "Veronica", scores: [60,60,60])
+        
+        XCTAssertEqual(student.letterGrade, letterGrade)
+    }
+    
+    func test_StudentWithFLetter() throws {
+        let letterGrade = "F"
+        let student = StudentModel(name: "Veronica", scores: [50,50,50])
+        
+        XCTAssertEqual(student.letterGrade, letterGrade)
     }
 
 }

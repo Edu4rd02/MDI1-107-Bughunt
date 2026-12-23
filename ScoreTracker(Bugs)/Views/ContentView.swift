@@ -12,7 +12,7 @@ struct ContentView: View {
     var body: some View {
         NavigationView {
             List {
-                ForEach(manager.students) { student in
+                ForEach(manager.students) { student in  
                     StudentRowView(student: student)
                         .onTapGesture {
                             selectedStudent = student
@@ -70,7 +70,7 @@ struct StudentRowView: View {
                     .fontWeight(.bold)
                 
           
-                    .foregroundColor(student.isPasing ? .green : .red)
+                    .foregroundColor(student.isPassing ? .green : .red)
             }
         }
         .padding(.vertical, 4)
@@ -101,7 +101,7 @@ struct AddStudentView: View {
                         let scores = scoreInput
                             .split(separator: ",")
                             .compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
-                        let student = Student(name: name, scores: scores)
+                        let student = StudentModel(name: name, scores: scores)
                         manager.addStudent(student)
                         dismiss()
                     }
